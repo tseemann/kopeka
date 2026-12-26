@@ -18,29 +18,31 @@ requirements:
   build:
     - {{ compiler('c') }}
     - {{ compiler('cxx') }}
+    - {{ stdlib('c') }}
     - make
   host:
-    - zlib
-    - zlib-ng
-  run:
     - zlib
     - zlib-ng
 
 test:
   commands:
     - kopeka -V
-    - kopeka -h
-    - kopeka -H
+    - kopeka -h 2>&1 | grep -q -- "--fast"
+    - kopeka -H 2>&1 | grep -q -- "--no-rotate"
     - kopeka --citation
 
 about:
-  home: https://github.com/tseemann/kopeka
-  license: GPL-3.0-only
+  home: "https://github.com/tseemann/kopeka"
+  license: "GPL-3.0-only"
   license_family: GPL3
   license_file: LICENSE
-  summary: Fast multithreaded long-read haploid bacterial genome assembler powered by libminimap2
-  dev_url: https://github.com/tseemann/kopeka
+  summary: "Fast multithreaded long-read haploid microbial genome assembler powered by libminimap2."
+  dev_url: "https://github.com/tseemann/kopeka"
+  doc_url: "https://github.com/tseemann/kopeka/blob/v{{ version }}/README.md"
 
 extra:
+  additional-platforms:
+    - linux-aarch64
+    - osx-arm64
   recipe-maintainers:
     - tseemann
