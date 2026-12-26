@@ -5,7 +5,7 @@
 [![Language: C++17](https://img.shields.io/badge/language-C%2B%2B17-00599C.svg?logo=cplusplus)](https://isocpp.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-<img src="kopeka-logo.jpg" alt="kopeka logo" width="220" align="right" />
+<img src="kopeka-logo.jpg" alt="kopeka logo" width="256" align="right" />
 
 A fast, multithreaded Unix CLI tool for assembling haploid microbial genomes from long ONT or PacBio HiFi reads, powered by `libminimap2`.
 
