@@ -1,0 +1,46 @@
+{% set name = "kopeka" %}
+{% set version = "0.1.0" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  url: https://github.com/tseemann/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
+  sha256: REPLACE_WITH_RELEASE_TARBALL_SHA256
+
+build:
+  number: 0
+  run_exports:
+    - {{ pin_subpackage(name, max_pin="x.x") }}
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - make
+  host:
+    - zlib
+    - zlib-ng
+  run:
+    - zlib
+    - zlib-ng
+
+test:
+  commands:
+    - kopeka -V
+    - kopeka -h
+    - kopeka -H
+    - kopeka --citation
+
+about:
+  home: https://github.com/tseemann/kopeka
+  license: GPL-3.0-only
+  license_family: GPL3
+  license_file: LICENSE
+  summary: Fast multithreaded long-read haploid bacterial genome assembler powered by libminimap2
+  dev_url: https://github.com/tseemann/kopeka
+
+extra:
+  recipe-maintainers:
+    - tseemann

@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86_64 GCC + AVX2 + zlib-ng
+            os: ubuntu-latest
+            cxx: g++
+            use_zng: "1"
+            extra_cxxflags: "-mavx2"
+            expect_simd: "AVX2"
+          - name: Linux x86_64 GCC + portable scalar + stock zlib
+            os: ubuntu-latest
+            cxx: g++
+            use_zng: "0"
+            extra_cxxflags: ""
+            expect_simd: "scalar"
+          - name: Linux x86_64 Clang + AVX2 + zlib-ng
+            os: ubuntu-latest
+            cxx: clang++
+            use_zng: "1"
+            extra_cxxflags: "-mavx2"
+            expect_simd: "AVX2"
+          - name: Linux ARM64 GCC + NEON + zlib-ng
+            os: ubuntu-24.04-arm
+            cxx: g++
+            use_zng: "1"
+            extra_cxxflags: ""
+            expect_simd: "NEON"
+          - name: macOS ARM64 Clang + NEON + zlib-ng
+            os: macos-latest
+            cxx: clang++
+            use_zng: "1"
+            extra_cxxflags: ""
+            expect_simd: "NEON"
+
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zlib1g-dev libz-ng-dev clang
+
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: brew install zlib-ng
+
+      - name: Build kopeka
+        run: |
+          make -j4 CXX=${{ matrix.cxx }} USE_ZLIB_NG=${{ matrix.use_zng }} EXTRA_CXXFLAGS="${{ matrix.extra_cxxflags }}"
+          ./kopeka -V
+          ./kopeka -V | grep -q "${{ matrix.expect_simd }}"
+
+      - name: Run self-contained simulated sanity & regression tests
+        run: make test
+
+      - name: Verify make install
+        run: |
+          make install DESTDIR=/tmp/kopeka_stage PREFIX=/usr/local
+          /tmp/kopeka_stage/usr/local/bin/kopeka -V
