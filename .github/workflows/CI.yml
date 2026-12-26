@@ -21,7 +21,7 @@ jobs:
             os: ubuntu-latest
             cxx: g++
             use_zng: "0"
-            extra_cxxflags: ""
+            extra_cxxflags: "-mno-avx2"
             expect_simd: "scalar"
           - name: Linux x86_64 Clang + AVX2 + zlib-ng
             os: ubuntu-latest
