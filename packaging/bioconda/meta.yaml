@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/tseemann/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: REPLACE_WITH_RELEASE_TARBALL_SHA256
+  sha256: 8cb44ed9ee9023fce7276e2deea8cf964247f2129ae282fa39ed0669b60f75cc
 
 build:
   number: 0

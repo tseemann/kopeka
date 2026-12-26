@@ -2,7 +2,7 @@ class Kopeka < Formula
   desc "Fast multithreaded long-read haploid bacterial genome assembler"
   homepage "https://github.com/tseemann/kopeka"
   url "https://github.com/tseemann/kopeka/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "REPLACE_WITH_RELEASE_TARBALL_SHA256"
+  sha256 "8cb44ed9ee9023fce7276e2deea8cf964247f2129ae282fa39ed0669b60f75cc"
   license "GPL-3.0-only"
 
   depends_on "zlib-ng"
