@@ -60,11 +60,11 @@ kopeka --citation    # Citation information
 | `-h, --help` | Show basic help | — |
 | `-H, --help-long` | Show all options including advanced settings | — |
 
-Run `kopeka -H` for all advanced read-selection, overlap, polishing, and filtering flags (`-l`, `-q`, `-c`, `--polish-mb`, `--max-input-mb`, `--min-ovlp`, `-p`, `--no-polish`, `--no-plasmid-rescue`, `-m`, `-d`, `--keep-redundant`).
+Run `kopeka -H` (or see [Advanced Options](#advanced-options--h----help-long) below) for all advanced read-selection, overlap, polishing, rotation, and filtering flags (`-l`, `-q`, `-c`, `--polish-mb`, `--max-input-mb`, `--min-ovlp`, `-p`, `--no-polish`, `--no-plasmid-rescue`, `--no-rotate`, `-m`, `-d`, `--keep-redundant`).
 
 ## Outputs
 
-- **`contigs.fna`**: Polished contigs in FASTA format with `len=`, `depth=`, and `circular=true|false` header tags.
+- **`contigs.fna`**: Polished contigs in FASTA format with `len=`, `depth=`, `circular=true|false`, and (when reoriented) `rotated=<gene>` header tags (e.g. `>ctg00001 len=2882300 depth=31.2 circular=true rotated=dnaA`, or `cdc6`/`repA`/`terL`/`parA`/`mobA`).
 - **`contigs.gfa`**: Assembly graph in GFA v1.0 format (`S` segments with `LN:i:` and `dp:f:` tags; `L` links including circular self-links).
 - **`contigs.json`**: Structured JSON report containing:
   - `tool`: `name`, `version`, `minimap2_version`
@@ -72,8 +72,9 @@ Run `kopeka -H` for all advanced read-selection, overlap, polishing, and filteri
   - `input_reads`: read/base counts, `n50`, `gc_percent`, `mean_q`, k-mer estimator peak/valley
   - `quality_profile`: auto-selected `tier` (`noisy_r9` / `mid_ont` / `hq_r10` / `ultra_hq`) and scaled parameters
   - `overlaps`, `graph`, `polishing`, `plasmid_rescue`: per-stage counts
+  - `rotation`: `enabled`, `rotated_contigs`, and per-contig `gene`, `strand`, `shift_bp`, and `aa_identity_pct`
   - `assembly`: `contigs`, `circular_contigs`, `total_bp`, `n50`, `l50`, `n90`, `l90`, `gc_percent`, `mean_depth`
-  - `performance`: per-stage wall times (`time_*_sec`) and `peak_rss_mb`
+  - `performance`: per-stage wall times (`time_*_sec`, including `time_rotate_sec`) and `peak_rss_mb`
 
 ## Benchmark Highlights (`-j 8`, Apple Silicon)
 
