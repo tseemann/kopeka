@@ -60,7 +60,7 @@ kopeka --citation    # Citation information
 | `-h, --help` | Show basic help | — |
 | `-H, --help-long` | Show all options including advanced settings | — |
 
-Run `kopeka -H` (or see [Advanced Options](#advanced-options--h----help-long) below) for all advanced read-selection, overlap, polishing, rotation, and filtering flags (`-l`, `-q`, `-c`, `--polish-mb`, `--max-input-mb`, `--min-ovlp`, `-p`, `--no-polish`, `--no-plasmid-rescue`, `--no-rotate`, `-m`, `-d`, `--keep-redundant`).
+Run `kopeka -H` (or see [Advanced Options](#advanced-options--h---help-long) below) for all advanced read-selection, overlap, polishing, rotation, and filtering flags (`-l`, `-q`, `-c`, `--polish-mb`, `--max-input-mb`, `--min-ovlp`, `-p`, `--no-polish`, `--no-plasmid-rescue`, `--no-rotate`, `-m`, `-d`, `--keep-redundant`).
 
 ## Outputs
 
@@ -97,7 +97,7 @@ Most users only need the basic options above; `kopeka` automatically scales thes
 | `--polish-mb INT` | Target bases (Mb) for polishing read pool (`0` = auto) | `0` |
 | `--max-input-mb INT` | Stop reading input after N Mb (`-1` = auto `200× G`, `0` = read all) | `-1` |
 | `--min-ovlp INT` | Minimum overlap length in bp | `1500` |
-| `-p, --polish-rounds INT` | Number of polishing rounds (`-1` = auto from `mean_q`, `0` = off) | `-1` |
+| `-p, --polish-rounds INT` | Number of polishing rounds (`-1` = auto from `mean_q`, `0` = off) | `-1` (`--fast`: `1`) |
 | `--no-polish` | Disable polishing (same as `-p 0`) | off |
 | `--no-plasmid-rescue` | Disable unmapped small-plasmid rescue pass | off |
 | `--no-rotate` | Disable circular contig reorientation (`dnaA`/`cdc6`/`rep`/`terL`/`parA`) | off |
