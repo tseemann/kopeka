@@ -53,7 +53,16 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y zlib1g-dev libz-ng-dev clang
+          sudo apt-get install -y zlib1g-dev clang cmake
+
+      - name: Build & install zlib-ng (Linux)
+        if: runner.os == 'Linux' && matrix.use_zng == '1'
+        run: |
+          git clone --depth 1 --branch 2.2.4 https://github.com/zlib-ng/zlib-ng.git /tmp/zlib-ng
+          cmake -S /tmp/zlib-ng -B /tmp/zlib-ng/build -DCMAKE_INSTALL_PREFIX=/usr/local -DWITH_GTEST=OFF -DZLIB_ENABLE_TESTS=OFF
+          cmake --build /tmp/zlib-ng/build -j4
+          sudo cmake --install /tmp/zlib-ng/build
+          sudo ldconfig
 
       - name: Install dependencies (macOS)
         if: runner.os == 'macOS'
