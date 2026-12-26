@@ -90,9 +90,33 @@ Tested across **27 finished BioSample-matched datasets** (21 bacteria including 
 - **Low-depth R10 (20×)**: Closes *L. innocua*, *K. pneumoniae* (5/5 circular), and *B. pertussis* (1/1 circular, `Q49.3`) in `8–18 s`.
 - **Peak Memory**: `≤ 4.74 GB` across all 27 datasets (including 19–23 Mb eukaryotes).
 
+## Advanced Options (`-H` / `--help-long`)
+
+Most users only need the basic options above; `kopeka` automatically scales these parameters from estimated genome size, read N50, and `mean_q`. Pass any of the following flags to override the defaults:
+
+| Flag | Description | Default |
+|---|---|---|
+| `-l, --min-len INT` | Minimum input read length in bp | `1000` (`--fast`: `2500`) |
+| `-q, --min-q FLOAT` | Minimum input read mean Q-score (`-1` = auto from `mean_q`) | `-1` |
+| `-c, --asm-mb INT` | Target bases (Mb) for overlap assembly pool (`0` = auto) | `0` |
+| `--polish-mb INT` | Target bases (Mb) for polishing read pool (`0` = auto) | `0` |
+| `--max-input-mb INT` | Stop reading input after N Mb (`-1` = auto `200× G`, `0` = read all) | `-1` |
+| `--min-ovlp INT` | Minimum overlap length in bp | `1500` |
+| `-p, --polish-rounds INT` | Number of polishing rounds (`-1` = auto from `mean_q`, `0` = off) | `-1` |
+| `--no-polish` | Disable polishing (same as `-p 0`) | off |
+| `--no-plasmid-rescue` | Disable unmapped small-plasmid rescue pass | off |
+| `--no-rotate` | Disable circular contig reorientation (`dnaA`/`cdc6`/`rep`/`terL`/`parA`) | off |
+| `-m, --min-contig INT` | Minimum output contig length in bp | `500` |
+| `-d, --min-depth FLOAT` | Minimum output contig read depth | `3.0` |
+| `--keep-redundant` | Do not deduplicate contained contigs | off |
+
 ## Etymology
 
 **kopeka** (*kōpeka*) is the Cook Islands Māori name for the [Atiu swiftlet](https://en.wikipedia.org/wiki/Atiu_swiftlet) (*Aerodramus sawtelli*), a small, fast-flying bird endemic to the island of [Atiu](https://en.wikipedia.org/wiki/Atiu) in the [Cook Islands](https://en.wikipedia.org/wiki/Cook_Islands). It spends its days flying continuously on the wing and navigates the total darkness of its makatea limestone nesting caves using [echolocation](https://en.wikipedia.org/wiki/Animal_echolocation) — a fitting namesake for a fast, lightweight assembler that uses rapid alignment signals to resolve circular chromosomes and plasmids.
+
+## Disclosure
+
+This software was developed using Google Antigravity with the Neon model in Medium thinking mode, through many days of close iterative design, benchmarking, and refinement with the author.
 
 ## License
 
