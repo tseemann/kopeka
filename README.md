@@ -1,9 +1,9 @@
-# kopeka
-
 [![CI](https://github.com/tseemann/kopeka/actions/workflows/CI.yml/badge.svg)](https://github.com/tseemann/kopeka/actions/workflows/CI.yml)
 [![Release](https://img.shields.io/github/v/release/tseemann/kopeka?include_prereleases)](https://github.com/tseemann/kopeka/releases)
 [![Language: C++17](https://img.shields.io/badge/language-C%2B%2B17-00599C.svg?logo=cplusplus)](https://isocpp.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
+# kopeka
 
 <img src="kopeka-logo.jpg" alt="kopeka logo" width="256" align="right" />
 
@@ -20,21 +20,15 @@ A fast, multithreaded Unix CLI tool for assembling haploid microbial genomes fro
 5. **Small Plasmid Rescue & Circular Overhang Trimming**: Maps a dedicated short-read reservoir (`700 bp–20 kb`) against assembled contigs, applies Iterative Length-Mode Seed-and-Subtract to unmapped reads, trims circular overhangs and tandem concatemers, verifies circularity, and polishes circular replicons across the origin (`circular=true`).
 6. **Circular Origin Reorientation (`dnaA`/`cdc6`/`rep`/`terL`/`parA`/`mobA`)**: Reorients circular contigs onto the `+` strand starting at canonical replication/packaging genes (`dnaA` for bacterial chromosomes, `cdc6`/`orc1` for archaea, `repA–U`/`parA`/`mobA` for plasmids, `terL` for phages) using an embedded UniProtKB protein database and a pure C++17 6-frame reduced-alphabet + BLOSUM62 Smith-Waterman engine (enabled by default, including in `--fast`; disable with `--no-rotate`).
 
-## Build & Install
+## Installation
 
-Requires a C++17 compiler (`clang++` or `g++`), `make`, `zlib`, and `pthreads`. `zlib-ng` is auto-detected for 2–3× faster FASTQ.gz decompression (optional; falls back cleanly to `zlib`). `libminimap2` is vendored in `third_party/minimap2` and built automatically.
+Install via [Bioconda](https://bioconda.github.io/):
 
 ```bash
-# Optional (recommended) for faster gzip decompression on macOS:
-brew install zlib-ng
-
-# Build, test, and install
-make -j8
-make test
-make install PREFIX=/usr/local
+conda install -c bioconda -c conda-forge kopeka
 ```
 
-Packaging recipes are included under [packaging/bioconda/](packaging/bioconda/) and [packaging/homebrew/](packaging/homebrew/).
+To compile from source on Linux or macOS (`x86_64` AVX2 / `arm64` NEON), see [BUILD.md](BUILD.md).
 
 ## Usage
 
