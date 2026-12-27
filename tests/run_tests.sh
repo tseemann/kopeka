@@ -8,10 +8,12 @@ trap 'rm -rf "$TMPDIR"' EXIT
 echo "[test] Binary: $BIN"
 "$BIN" -V
 "$BIN" --citation >/dev/null
-"$BIN" -h 2>&1 | grep -q -- "--fast"
-"$BIN" -h 2>&1 | grep -q -- "--help-long"
-"$BIN" -H 2>&1 | grep -q -- "--no-plasmid-rescue"
-"$BIN" -H 2>&1 | grep -q -- "--no-rotate"
+HELP_SHORT="$("$BIN" -h 2>&1)"
+HELP_LONG="$("$BIN" -H 2>&1)"
+grep -q -- "--fast" <<< "$HELP_SHORT"
+grep -q -- "--help-long" <<< "$HELP_SHORT"
+grep -q -- "--no-plasmid-rescue" <<< "$HELP_LONG"
+grep -q -- "--no-rotate" <<< "$HELP_LONG"
 
 echo "[test] Generating simulated 120 kb circular chromosome + 4.5 kb circular plasmid (with minus-strand repA)..."
 python3 - "$TMPDIR/reads.fastq.gz" << 'EOF'

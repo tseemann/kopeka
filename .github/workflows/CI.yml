@@ -75,8 +75,9 @@ jobs:
       - name: Build kopeka
         run: |
           make -j4 CXX=${{ matrix.cxx }} USE_ZLIB_NG=${{ matrix.use_zng }} EXTRA_CXXFLAGS="${{ matrix.extra_cxxflags }}"
-          ./kopeka -V
-          ./kopeka -V | grep -q "${{ matrix.expect_simd }}"
+          VER="$(./kopeka -V)"
+          echo "$VER"
+          grep -q "${{ matrix.expect_simd }}" <<< "$VER"
 
       - name: Run self-contained simulated sanity & regression tests
         run: make test
